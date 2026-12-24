@@ -1,0 +1,120 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-laser: var(--laser);
+  --color-laser-soft: var(--laser-soft);
+  --color-iris: var(--iris);
+  --color-emerald-clinical: var(--emerald-clinical);
+  --color-coral-alert: var(--coral-alert);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-primary-fixed: var(--primary-fixed);
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Clinical Radiance — luminous light canvas */
+  --background: oklch(0.983 0.005 285);
+  --foreground: oklch(0.205 0.045 272);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.045 272);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0.045 272);
+  --primary: oklch(0.435 0.155 261.5);
+  --primary-foreground: oklch(0.99 0.002 260);
+  --secondary: oklch(0.965 0.012 280);
+  --secondary-foreground: oklch(0.37 0.135 263);
+  --muted: oklch(0.965 0.012 280);
+  --muted-foreground: oklch(0.365 0.025 268);
+  --accent: oklch(0.94 0.035 278);
+  --accent-foreground: oklch(0.37 0.135 263);
+  --destructive: oklch(0.63 0.215 22);
+  --destructive-foreground: oklch(0.99 0.002 260);
+  --border: oklch(0.895 0.02 275);
+  --input: oklch(0.895 0.02 275);
+  --ring: oklch(0.435 0.155 261.5);
+  /* Brand extras */
+  --laser: oklch(0.72 0.135 218);
+  --laser-soft: oklch(0.94 0.05 215);
+  --iris: oklch(0.54 0.19 282);
+  --emerald-clinical: oklch(0.7 0.15 162);
+  --coral-alert: oklch(0.63 0.22 22);
+  --surface-low: oklch(0.968 0.01 285);
+  --surface-container: oklch(0.952 0.015 284);
+  --surface-high: oklch(0.935 0.02 282);
+  --surface-highest: oklch(0.915 0.03 280);
+  --primary-fixed: oklch(0.915 0.035 276);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@utility shadow-clinical {
+  box-shadow: 0 4px 24px -2px oklch(0.435 0.155 261.5 / 0.06), 0 1px 2px oklch(0 0 0 / 0.02);
+}
+
+@utility shadow-clinical-float {
+  box-shadow: 0 16px 40px -4px oklch(0.435 0.155 261.5 / 0.12), 0 0 0 1px oklch(0.72 0.135 218 / 0.25);
+}
+
+@utility shadow-glow-primary {
+  box-shadow: 0 0 20px oklch(0.435 0.155 261.5 / 0.35);
+}
