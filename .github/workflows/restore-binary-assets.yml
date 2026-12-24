@@ -1,0 +1,27 @@
+name: restore-binary-assets
+on:
+  push:
+    branches: [binary-test]
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: binary-test
+      - name: Fetch binary assets from the published Lovable site
+        run: |
+          mkdir -p src/assets public
+          curl -fsSL -o src/assets/medattract-clinic-owner.jpg https://medattract.lovable.app/assets/medattract-clinic-owner-BnommKvY.jpg
+          curl -fsSL -o public/favicon.ico https://medattract.lovable.app/favicon.ico
+          echo "e55a6a41108938c3068c07cd78a0847f4bec18ea006f6b094d67c3d2c3b65d23  src/assets/medattract-clinic-owner.jpg" | sha256sum -c -
+          echo "dd821076a9b03adc2173c93956226aea3d92482d7578fc4339c5d3a2e9c24586  public/favicon.ico" | sha256sum -c -
+      - name: Commit binaries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/medattract-clinic-owner.jpg public/favicon.ico
+          git commit -m "Add binary assets (clinic owner image, favicon)"
+          git push origin HEAD:binary-test
